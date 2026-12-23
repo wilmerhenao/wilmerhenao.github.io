@@ -1,10 +1,11 @@
 [
   {
     "id": "merton-regret",
+    "doi": "10.5281/zenodo.25551960",
     "title": "How Long Does It Take to Learn a Portfolio?",
     "subtitle": "Sharp Regret Bounds for Mean-Variance and Merton Investors",
     "authors": ["Wilmer Emisser Henao"],
-    "bib_authors": ["Emisser Henao, Wilmer"],
+    "bib_authors": ["Henao, Wilmer Emisser"],
     "code": "https://github.com/wilmerhenao/merton-regret",
     "type": "Preprint",
     "version": "1",
