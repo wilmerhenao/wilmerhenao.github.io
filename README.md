@@ -21,6 +21,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open [the local archive](http://127.0.0.1:8000/), check the paper page, PDF and citation, then commit the catalog, public assets and generated files together. Keep the identifier unchanged when updating a preprint so existing links continue to work.
 
+The optional `code` field links to a GitHub repository. Use `bib_authors` for BibTeX names with compound surnames. Once a DOI resolves, enter it in `doi` without the URL prefix and rebuild to update the page, citation metadata and bibliography.
+
 ## Numerical illustration
 
 The [portfolio learning preprint](https://wilmerhenao.github.io/papers/merton-regret/) includes an interactive illustration of Table 3. The browser reads precomputed values from `papers/merton-regret/learning.json`. The paper, PDF and citation links remain accessible without JavaScript.

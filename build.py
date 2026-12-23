@@ -100,17 +100,29 @@ def paper(p):
     summary = esc(p['summary'])
     authors = esc(", ".join(p["authors"]))
     meta = f'{esc(kind)} · Version {esc(p["version"])} · {date}'
+
+    code = p.get("code", "")
+    if code and not re.fullmatch(r"https://github[.]com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", code):
+        raise ValueError(f"Invalid repository URL for {key}")
+    code_link = f'<a href="{code}">Replication code {icon("out")}</a>' if code else ""
+    doi = p.get("doi", "")
+    if doi and not re.fullmatch(r"10[.][0-9]{4,9}/[-._()/:a-zA-Z0-9]+", doi):
+        raise ValueError(f"Invalid DOI for {key}")
+    doi_url = f"https://doi.org/{doi}" if doi else ""
+    doi_link = f'<p><a class="inline" href="{doi_url}">DOI {doi} {icon("out")}</a></p>' if doi else ""
+    doi_field = f"  doi = {{{doi}}},\n" if doi else ""
     bib = f'''@misc{{{p["cite_key"]},
-  author = {{{" and ".join(p["authors"])}}},
+  author = {{{" and ".join(p.get("bib_authors", p["authors"]))}}},
   title = {{{{{name}}}}},
   year = {{{year}}},
   month = {date[:3].lower()},
   note = {{{kind}, version {p['version']}}},
-  url = {{{URL}{path}}}
+{doi_field}  url = {{{URL}{path}}}
 }}'''
     (folder/'citation.bib').write_text(bib+'\n')
     citation_title = esc(name) + ("" if name.endswith((".", "?", "!")) else ".")
-    cite = f'''<a href="{path}citation.bib" class="cite" download data-citation="{authors} ({year}). {citation_title} {esc(kind)}, version {esc(p['version'])}." data-bib="{esc(bib)}">{icon("quote")} Cite</a>'''
+    citation_suffix = " " + doi_url if doi else ""
+    cite = f'''<a href="{path}citation.bib" class="cite" download data-citation="{authors} ({year}). {citation_title} {esc(kind)}, version {esc(p['version'])}.{citation_suffix}" data-bib="{esc(bib)}">{icon("quote")} Cite</a>'''
     read = f'''<a class="primary" href="{pdf}">{icon("pdf")} Read PDF</a>'''
     info = f'''<div class="meta"><span>{esc(kind)}</span><i></i><time datetime="{p['date']}">{date}</time><i></i>{p["pages"]} pages</div>'''
     byline = f'<p class="authors">{authors}</p>' if p["authors"] != [NAME] else ""
@@ -131,6 +143,8 @@ def paper(p):
 <meta name="citation_firstpage" content="1">
 <meta name="citation_lastpage" content="{p["pages"]}">
 <meta property="og:image" content="{URL}{path}cover.png">'''
+    if doi:
+        extra += f'\n<meta name="citation_doi" content="{doi}">'
     for a in p['authors']:
         extra += f'\n<meta name="citation_author" content="{esc(a)}">'
     formulas = ("d ≥ 2", "d/|θ|²", "|θ| ≤ B", "|θ|", "log N", "(d/2γ) log(1 + NB²T/d)", "d√N")
@@ -142,7 +156,7 @@ def paper(p):
   {info}
   <h1>{title}<span>{subtitle}</span></h1>
   <p class="byline">{authors}</p>
-  <div class="actions">{read}{cite}<a href="{pdf}" download>{icon("download")} Download PDF</a></div>
+  <div class="actions">{read}{cite}{code_link}</div>
   <section class="abstract"><h2>Abstract</h2>
     <p>{abstract}</p>
     <p class="keywords"><b>Keywords</b> &nbsp; {' · '.join(esc(k) for k in p['keywords'])}</p>
@@ -150,7 +164,11 @@ def paper(p):
   {interactive(key) if p.get("interactive") else ""}
   <section class="record"><h2>Publication details</h2>
   <p>{meta} · {p['pages']} pages</p>
-  <a class="inline" download href="{path}citation.bib">{icon('download')} Download citation (.bib)</a></section>
+{doi_link}
+  <div class="actions">
+    <a href="{pdf}" download>{icon("download")} Download PDF</a>
+    <a href="{path}citation.bib" download>{icon("download")} Download citation (.bib)</a>
+  </div></section>
 </article>'''
     (folder/'index.html').write_text(shell(name+" | "+NAME, p['summary'], path, body, extra))
     return card, bib, path
