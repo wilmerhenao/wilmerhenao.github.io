@@ -1,0 +1,17 @@
+[
+  {
+    "id": "merton-regret",
+    "title": "How Long Does It Take to Learn a Portfolio?",
+    "subtitle": "Sharp Regret Bounds for Mean-Variance and Merton Investors",
+    "authors": ["Wilmer Emisser Henao"],
+    "type": "Preprint",
+    "version": "1",
+    "date": "2026-12",
+    "pages": 37,
+    "summary": "How much price history does an investor need to reach 90% of the benchmark Sharpe ratio in expectation? With a tangency Sharpe ratio of 0.5, the plug-in rule takes 86 years for five assets and 185 years for ten.",
+    "abstract": "How much return history does an investor need to learn a portfolio? We study a price taker in a Black–Scholes market with d ≥ 2 risky assets, known covariance and unknown expected returns. We measure regret by the cumulative shortfall from an investor who knows the drift. With continuous price observations, minimax Sharpe-ratio regret grows nearly linearly at first and logarithmically thereafter. For a weak signal the transition takes about d/|θ|² years, where |θ| is the tangency Sharpe ratio. The plug-in rule attains the local asymptotic minimax coefficient of log N over N episodes. This coefficient separates the cost of estimating the portfolio direction from the cost of estimating leverage. For power utility with risk aversion γ, episode length T and |θ| ≤ B, minimax certainty-equivalent regret equals (d/2γ) log(1 + NB²T/d) up to an explicit error bounded independently of N. When the investor observes only her wealth, each nonzero position reveals one noisy projection of the drift. Minimax regret then grows as d√N under either criterion.",
+    "keywords": ["Estimation risk", "Mean-variance portfolio", "Merton problem", "Reinforcement learning", "Regret", "Local asymptotic minimax", "Linear bandits"],
+    "cite_key": "Henao2026Portfolio",
+    "interactive": true
+  }
+]

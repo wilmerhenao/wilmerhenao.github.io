@@ -1,95 +1,61 @@
 <!doctype html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="chrome=1">
-    <title>Wilmerhenao.GitHub.io by wilmerhenao</title>
-    <link rel="stylesheet" href="stylesheets/styles.css">
-    <link rel="stylesheet" href="stylesheets/github-dark.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
-    <script src="javascripts/respond.js"></script>
-    <!--[if lt IE 9]>
-      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
-    <!--[if lt IE 8]>
-    <link rel="stylesheet" href="stylesheets/ie.css">
-    <![endif]-->
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications | Wilmer Emisser Henao</title>
+<meta name="description" content="Wilmer Emisser Henao. Research in mathematical finance, portfolio choice and statistical learning.">
+<meta name="author" content="Wilmer Emisser Henao">
+<link rel="canonical" href="https://wilmerhenao.github.io/">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<meta property="og:title" content="Publications | Wilmer Emisser Henao">
+<meta property="og:description" content="Wilmer Emisser Henao. Research in mathematical finance, portfolio choice and statistical learning.">
+<meta property="og:url" content="https://wilmerhenao.github.io/">
+<meta property="og:type" content="website">
 
-  </head>
-  <body>
-      <div id="header">
-        <nav>
-          <li class="fork"><a href="https://github.com/wilmerhenao">View On GitHub</a></li>
-        </nav>
-      </div><!-- end header -->
-
-    <div class="wrapper">
-
-      <section>
-        <div id="title">
-          <h1>Wilmerhenao.GitHub.io</h1>
-          <p></p>
-          <hr>
-          <span class="credits left">Project maintained by <a href="https://github.com/wilmerhenao">wilmerhenao</a></span>
-          <span class="credits right">Hosted on GitHub Pages &mdash; Theme by <a href="https://twitter.com/michigangraham">mattgraham</a></span>
-        </div>
-
-        <h3>
-<a id="blog-entry-1-quick-comparison-of-python-anaconda3-and-intel-distribution-for-python" class="anchor" href="#blog-entry-1-quick-comparison-of-python-anaconda3-and-intel-distribution-for-python" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Blog Entry 1: Quick comparison of python, Anaconda3 and Intel distribution for python:</h3>
-
-<p>I was not able to find a numerical comparison between these three platforms, so I decided to come and try it for myself. I ran these experiments on a Intel(R) Core(TM) i7-3770K CPU @ 3.50GHz model 58 coming from CPU family 6 with stepping = 9, microcode 0x12 at cpu MHz =  1667.327 with a cache size = 8192 KB. and ram total of 32. This is not an exhaustive comparison since I decided to go with a simple calculation of pi. The code that I ran was:</p>
-
-<h3>
-<a id="the-code-i-used" class="anchor" href="#the-code-i-used" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>The code I used</h3>
-
-<p>A simple calculation of pi, I took this code almost exactly from David Bolton's blog.</p>
-
-<pre><code>from decimal import *
-import time
-
-getcontext().prec = 50
-s = Decimal(1);   #Sign
-pi = Decimal(3);
-n = 500000
-
-start_time = time.time()
-for i in range (2, n * 2, 2):
-    pi = pi + s * (Decimal(4) / (Decimal(i) * (Decimal(i) + Decimal(1)) * (Decimal(i) + Decimal(2))))
-    s = -1 * s
-print ("\nApproximate value of PI :",pi," for ",n)
-print("\nIt took--- %s seconds ---" % (time.time() - start_time))
-</code></pre>
-
-<h3>
-<a id="results-on-a-pure-installation-of-python-no-mkl" class="anchor" href="#results-on-a-pure-installation-of-python-no-mkl" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Results on a pure installation of python, no MKL:</h3>
-
-<p>The results are rather slow, the time is printed at the end, it took more than 54 seconds to run
-    /usr/bin/python3.5 ~/Documents/eraseme.py </p>
-
-<pre><code>Approximate value of PI : 3.1415926535897932404626433832695028841972913993874  for  500000
-It took--- 54.34163188934326 seconds ---
-</code></pre>
-
-<h3>
-<a id="results-of-intel-distribution-for-python" class="anchor" href="#results-of-intel-distribution-for-python" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Results of Intel distribution for python:</h3>
-
-<p>This is A LOT faster, It took barely 1 second to run.</p>
-
-<pre><code>python ~/Documents/eraseme.py
-
-Approximate value of PI : 3.1415926535897932404626433832695028841972913993874  for  500000
-It took--- 1.027895212173462 seconds ---
-</code></pre>
-
-<h3>
-<a id="results-of-anaconda" class="anchor" href="#results-of-anaconda" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Results of Anaconda:</h3>
-
-<p>At this point, anaconda is not installing. I will come back to this when conda fixes up its latest bug.</p>
-      </section>
-
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="shell bar">
+  <a href="/" class="brand"><img width="38" height="38" alt="" src="/assets/mark.svg">Wilmer Emisser Henao</a>
+  <nav aria-label="Main"><a href="/" aria-current="page">Publications</a>
+  <a href="https://github.com/wilmerhenao">GitHub <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></nav>
+</div></header>
+<main class="shell" id="content">
+<div class="mast">
+  <div><h1>Publications</h1><p>Research in mathematical finance, portfolio choice and statistical learning.</p></div>
+  <img src="/assets/surface.svg" alt="" width="542" height="220">
+</div>
+<section class="year" aria-labelledby="year2026"><h2 id="year2026">2026</h2><div class="list"><article class="entry">
+    <div class="description"><div class="meta"><span>Preprint</span><i></i><time datetime="2026-12">December 2026</time><i></i>37 pages</div>
+      <h3><a href="/papers/merton-regret/">How Long Does It Take to Learn a Portfolio?<span>Sharp Regret Bounds for Mean-Variance and Merton Investors</span></a></h3>
+      <p>How much price history does an investor need to reach 90% of the benchmark Sharpe ratio in expectation? With a tangency Sharpe ratio of 0.5, the plug-in rule takes 86 years for five assets and 185 years for ten.</p>
+      <div class="actions"><a class="primary" href="/papers/merton-regret/merton-regret.pdf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 3H5v18h14V8zM14 3v5h5M8 12h8m-8 4h6"/></svg> Read PDF</a><a href="/papers/merton-regret/citation.bib" class="cite" download data-citation="Wilmer Emisser Henao (2026). How Long Does It Take to Learn a Portfolio? Sharp Regret Bounds for Mean-Variance and Merton Investors. Preprint, version 1." data-bib="@misc{Henao2026Portfolio,
+  author = {Wilmer Emisser Henao},
+  title = {{How Long Does It Take to Learn a Portfolio? Sharp Regret Bounds for Mean-Variance and Merton Investors}},
+  year = {2026},
+  month = dec,
+  note = {Preprint, version 1},
+  url = {https://wilmerhenao.github.io/papers/merton-regret/}
+}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 17h6v-6H5q0-4 5-5M4 17v-6m10 6h6v-6h-5q0-4 5-5m-6 11v-6"/></svg> Cite</a><a href="/papers/merton-regret/">Paper details <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
     </div>
-    <!--[if !IE]><script>fixScale(document);</script><![endif]-->
-    
-  </body>
+    <a class="cover" href="/papers/merton-regret/merton-regret.pdf" aria-label="Open PDF of How Long Does It Take to Learn a Portfolio? Sharp Regret Bounds for Mean-Variance and Merton Investors">
+      <img src="/papers/merton-regret/cover.png" alt="" width="567" height="860">
+      <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span>
+    </a>
+  </article></div></section></main>
+<footer><div class="shell foot"><span>© 2026 Wilmer Emisser Henao</span>
+  <a href="/publications.bib" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Bibliography (.bib)</a>
+</div></footer>
+<dialog aria-labelledby="cite-title">
+  <div class="dialogtitle"><h2 id="cite-title">Cite this paper</h2>
+  <form method="dialog"><button aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form></div>
+  <p id="citation"></p>
+  <pre tabindex="0"></pre>
+  <div class="actions"><button id="copy" class="primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 8h11v13H9zM5 16H4V3h11v1"/></svg> <span aria-live="polite">Copy BibTeX</span></button>
+  <a id="bibfile" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download .bib</a></div>
+</dialog>
+</body>
 </html>
