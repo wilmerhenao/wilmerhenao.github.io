@@ -1,5 +1,21 @@
 [
   {
+    "id": "universal-kelly-costs",
+    "title": "Universally Consistent Portfolio Selection With Proportional Transaction Costs",
+    "subtitle": "",
+    "authors": ["Wilmer Emisser Henao"],
+    "bib_authors": ["Henao, Wilmer Emisser"],
+    "code": "https://github.com/wilmerhenao/universal-kelly-costs",
+    "type": "Preprint",
+    "version": "1",
+    "date": "2026-12",
+    "pages": 21,
+    "summary": "Can an investor learn when to trade and still match the long-run growth of an investor who knows the return law? With proportional trading fees, the answer is yes under two moment conditions, even when individual assets can default.",
+    "abstract": "We construct a portfolio strategy that attains the optimal long-run growth rate in every stationary ergodic market with a given proportional transaction fee. The investor observes past returns but need not know their law. Log wealth per period converges almost surely and in mean under two moment conditions that allow individual assets to default. When two investors follow the same sequence of target weights, the fraction of wealth they pay in fees can differ only at the first trade. This observation lets us compare trading plans over blocks of arbitrary length at a bounded cost. We define expected regret as the optimal growth rate times the horizon less the investor's expected log wealth. No sublinear bound holds uniformly over stationary ergodic markets. For a strategy based on probability forecasts, we bound regret in terms of excess log loss and the error in discretizing returns. For returns of fixed Markov order on a known finite alphabet, expected regret over n periods is O(ln n). For independent and identically distributed returns on d assets with arbitrary support, the expected regret per period is O((ln n/n)^(1/d)). In Kelly's horse race, proportional costs can reduce the optimal growth rate while leaving minimax regret unchanged.",
+    "keywords": ["Ergodic processes", "Minimax regret", "Side information", "Transaction costs", "Universal portfolios"],
+    "cite_key": "Henao2026UniversalKelly"
+  },
+  {
     "id": "merton-regret",
     "doi": "10.5281/zenodo.25551960",
     "title": "How Long Does It Take to Learn a Portfolio?",
