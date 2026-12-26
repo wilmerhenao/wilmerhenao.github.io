@@ -87,6 +87,12 @@ def paper(p):
     if not re.fullmatch("[a-z0-9-]+", key):
         raise ValueError(key)
     path = "/papers/" + key + "/"
+    first_version = ""
+    if p.get("versioned"):
+        if not re.fullmatch("[1-9][0-9]*", p["version"]):
+            raise ValueError(f"Invalid version for {key}")
+        first_version = f'<p><a class="inline" href="{path}">View the original preprint</a></p>'
+        path += f'v{p["version"]}/'
     folder = ROOT / path.strip("/")
     pdf = path + key + ".pdf"
     for file in (key+".pdf", "cover.png"):
@@ -105,6 +111,13 @@ def paper(p):
     if code and not re.fullmatch(r"https://github[.]com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", code):
         raise ValueError(f"Invalid repository URL for {key}")
     code_link = f'<a href="{code}">Replication code {icon("out")}</a>' if code else ""
+    # Software has a separate identifier from the paper's citation DOI.
+    software_link = ""
+    software_doi = p.get("software_doi", "")
+    if software_doi:
+        if not re.fullmatch(r"10[.]5281/zenodo[.][0-9]+", software_doi):
+            raise ValueError(f"Invalid Zenodo software DOI for {key}")
+        software_link = f'<p><a class="inline" href="https://doi.org/{software_doi}">Software DOI {software_doi} {icon("out")}</a></p>'
     doi = p.get("doi", "")
     if doi and not re.fullmatch(r"10[.][0-9]{4,9}/[-._()/:a-zA-Z0-9]+", doi):
         raise ValueError(f"Invalid DOI for {key}")
@@ -161,10 +174,10 @@ def paper(p):
     <p>{abstract}</p>
     <p class="keywords"><b>Keywords</b> &nbsp; {' · '.join(esc(k) for k in p['keywords'])}</p>
   </section>
-  {interactive(key) if p.get("interactive") else ""}
+{("  " + interactive(key)) if p.get("interactive") else ""}
   <section class="record"><h2>Publication details</h2>
   <p>{meta} · {p['pages']} pages</p>
-{doi_link}
+{doi_link}{software_link}{first_version}
   <div class="actions">
     <a href="{pdf}" download>{icon("download")} Download PDF</a>
     <a href="{path}citation.bib" download>{icon("download")} Download citation (.bib)</a>
